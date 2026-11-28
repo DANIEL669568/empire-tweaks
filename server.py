@@ -150,8 +150,13 @@ def sub_state(sub: dict) -> dict:
     nbt = _iso_to_ts((sub.get("billing_info") or {}).get("next_billing_time"))
     last = _iso_to_ts(((sub.get("billing_info") or {}).get("last_payment") or {}).get("time"))
     paid_until = nbt or (last + 31 * 86400 if last else 0)
+    failed = int((sub.get("billing_info") or {}).get("failed_payments_count") or 0)
     if status in ("ACTIVE", "APPROVED"):
-        pro = True
+        # renews by itself every month; if PayPal couldn't charge and the payment is >3 days overdue, PRO stops
+        overdue = failed > 0 and last and time.time() > last + 34 * 86400
+        pro = not overdue
+        if overdue:
+            paid_until = last + 31 * 86400
     elif status in ("CANCELLED", "SUSPENDED"):
         pro = paid_until > time.time()          # keeps PRO until the paid month ends
     else:
