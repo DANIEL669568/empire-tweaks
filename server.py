@@ -10,7 +10,7 @@ ALL secrets come from environment variables (Render -> Environment):
 optional:
     PRICE_LABEL               shown on the site, default "$7"
     PRICE_PERIOD              default "month"
-    APP_VERSION               latest app version, default "3.0.0"
+    APP_VERSION               latest app version, default "3.1.0"
     APP_DOWNLOAD_URL          direct link to EmpireTweaks.exe
     PAYPAL_BASE               default live: https://api-m.paypal.com
 """
@@ -39,7 +39,7 @@ PAYPAL_PLAN_ID = os.environ.get("PAYPAL_PLAN_ID", "P-37F11585C4970333YNKJNTIQ")
 PAYPAL_BASE = os.environ.get("PAYPAL_BASE", "https://api-m.paypal.com")
 PRICE_LABEL = os.environ.get("PRICE_LABEL", "$7")
 PRICE_PERIOD = os.environ.get("PRICE_PERIOD", "month")
-APP_VERSION = os.environ.get("APP_VERSION", "3.0.0")
+APP_VERSION = os.environ.get("APP_VERSION", "3.1.0")
 APP_DOWNLOAD_URL = os.environ.get(
     "APP_DOWNLOAD_URL", "https://github.com/DANIEL669568/empire-tweaks/releases/latest/download/EmpireTweaks.exe")
 RECHECK_SECONDS = 6 * 3600
