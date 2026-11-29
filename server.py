@@ -41,7 +41,7 @@ PRICE_LABEL = os.environ.get("PRICE_LABEL", "$7")
 PRICE_PERIOD = os.environ.get("PRICE_PERIOD", "month")
 APP_VERSION = os.environ.get("APP_VERSION", "3.1.0")
 APP_DOWNLOAD_URL = os.environ.get(
-    "APP_DOWNLOAD_URL", "https://github.com/DANIEL669568/empire-tweaks/releases/latest/download/EmpireTweaks.exe")
+    "APP_DOWNLOAD_URL", "https://empire-tweaks.onrender.com/download/EmpireTweaks.exe")
 RECHECK_SECONDS = 6 * 3600
 
 # ─────────────────────────── Firebase ───────────────────────────
@@ -230,6 +230,8 @@ def static_files(path):
         return err("Not found", 404)
     full = os.path.join(SITE_DIR, path)
     if os.path.isfile(full):
+        if path.endswith(".exe"):
+            return send_from_directory(SITE_DIR, path, as_attachment=True, max_age=300)
         return send_from_directory(SITE_DIR, path)
     return send_from_directory(SITE_DIR, "index.html")
 
