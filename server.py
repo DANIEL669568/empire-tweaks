@@ -425,7 +425,14 @@ def app_login():
 
 @app.get("/api/health")
 def health():
-    return jsonify({"ok": True, "firebase": db is not None, "paypal": bool(PAYPAL_SECRET)})
+    out = {"ok": True, "firebase": db is not None, "paypal": bool(PAYPAL_SECRET)}
+    if request.args.get("db") and db is not None:
+        try:
+            db.collection("licenses").document("health-check").get(timeout=15)
+            out["database"] = "ok"
+        except Exception as e:  # report only the error type + first line, never credentials
+            out["database"] = f"{type(e).__name__}: {str(e).splitlines()[0][:300]}"
+    return jsonify(out)
 
 
 if __name__ == "__main__":
